@@ -1,0 +1,20 @@
+{
+  "name": "node-vue-boilerplate",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && node ace serve --watch",
+    "dev:client": "cd client && npm run dev",
+    "db:up": "docker compose --env-file .env -f docker/docker-compose.yml up -d",
+    "db:down": "docker compose --env-file .env -f docker/docker-compose.yml down",
+    "migrate": "cd server && node ace migration:run",
+    "migrate:rollback": "cd server && node ace migration:rollback",
+    "migrate:fresh": "cd server && node ace migration:fresh",
+    "migrate:fresh:seed": "cd server && node ace migration:fresh --seed",
+    "db:seed": "cd server && node ace db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: boilerplate_mysql
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_DATABASE:-boilerplate}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - boilerplate_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: boilerplate_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8888:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+    depends_on:
+      - mysql
+    networks:
+      - boilerplate_network
+
+volumes:
+  mysql_data:
+
+networks:
+  boilerplate_network:
+    driver: bridge
